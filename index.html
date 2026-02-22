@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeForge – Free Student Resume Builder</title>
+  <meta name="description"
+    content="Build a professional resume for free. Multiple templates, optional sections, and instant A4 PDF download. No login required." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- html2pdf.js for A4-accurate PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Template files -->
+  <script src="templates/modern.js"></script>
+  <script src="templates/classic.js"></script>
+  <script src="templates/minimal.js"></script>
+  <script src="templates/blue.js"></script>
+</head>
+
+<body>
+
+  <!-- ── TOP NAVIGATION ─────────────────────────────── -->
+  <nav class="topnav">
+    <div class="topnav-logo">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="7" fill="url(#grad)" />
+        <path d="M7 8h14M7 12h9M7 16h11M7 20h7" stroke="white" stroke-width="2" stroke-linecap="round" />
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="28" y2="28">
+            <stop offset="0%" stop-color="#6366f1" />
+            <stop offset="100%" stop-color="#8b5cf6" />
+          </linearGradient>
+        </defs>
+      </svg>
+      ResumeForge
+    </div>
+    <div class="topnav-actions">
+      <span style="font-size:0.78rem;color:var(--text-muted)">✅ 100% Free &nbsp;|&nbsp; No Login Required</span>
+      <button class="btn-nav btn-download-top" onclick="downloadPDF()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Download PDF
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── MAIN APP LAYOUT ────────────────────────────── -->
+  <div class="app-layout">
+
+    <!-- ═══════════════════════════════════════════
+       SIDEBAR – FORM
+  ════════════════════════════════════════════ -->
+    <aside class="sidebar">
+
+      <!-- Template Picker -->
+      <div class="template-picker">
+        <div class="template-label">Choose Template</div>
+        <div class="template-cards">
+          <div class="template-card active" data-template="modern" id="tpl-modern">
+            <div class="t-icon">🎨</div>
+            <div class="t-name">Modern</div>
+          </div>
+          <div class="template-card" data-template="classic" id="tpl-classic">
+            <div class="t-icon">📋</div>
+            <div class="t-name">Classic</div>
+          </div>
+          <div class="template-card" data-template="minimal" id="tpl-minimal">
+            <div class="t-icon">✦</div>
+            <div class="t-name">Minimal</div>
+          </div>
+          <div class="template-card" data-template="blue" id="tpl-blue">
+            <div class="t-icon">🎓</div>
+            <div class="t-name">Student</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Toggles -->
+      <div class="section-toggles-area">
+        <div class="section-toggles-label">Optional Sections (click to add/remove)</div>
+        <div class="section-chips">
+          <div class="section-chip" data-section="experience">💼 Work Experience</div>
+          <div class="section-chip active" data-section="projects">🚀 Projects</div>
+          <div class="section-chip active" data-section="certifications">🏆 Certifications</div>
+          <div class="section-chip" data-section="languages">🌐 Languages</div>
+          <div class="section-chip" data-section="achievements">⭐ Achievements</div>
+          <div class="section-chip" data-section="hobbies">🎲 Hobbies &amp; Interests</div>
+        </div>
+      </div>
+
+      <!-- ── PERSONAL INFO ── -->
+      <div class="sidebar-group open" id="group-personal">
+        <div class="sidebar-group-header">
+          <div class="sidebar-group-header-left">
+            <div class="sidebar-group-icon">👤</div>
+            <span class="sidebar-group-title">Personal Information</span>
+          </div>
+          <span class="sidebar-group-chevron">▼</span>
+        </div>
+        <div class="sidebar-group-body">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="p-name" data-field placeholder="Jane Doe" />
+          </div>
+          <div class="form-group">
+            <label>Professional Title</label>
+            <input type="text" id="p-title" data-field placeholder="Computer Science Student | Aspiring Developer" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="p-email" data-field placeholder="jane@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="p-phone" data-field placeholder="+91 98765 43210" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="p-location" data-field placeholder="Bengaluru, India" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>LinkedIn</label>
+              <input type="text" id="p-linkedin" data-field placeholder="linkedin.com/in/jane" />
+            </div>
+            <div class="form-group">
+              <label>GitHub</label>
+              <input type="text" id="p-github" data-field placeholder="github.com/jane" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Portfolio / Website</label>
+            <input type="text" id="p-website" data-field placeholder="janedoe.dev" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SUMMARY ── -->
+      <div class="sidebar-group open" id="group-summary">
+        <div class="sidebar-group-header">
+          <div class="sidebar-group-header-left">
+            <div class="sidebar-group-icon">📝</div>
+            <span class="sidebar-group-title">Professional Summary</span>
+          </div>
+          <span class="sidebar-group-chevron">▼</span>
+        </div>
+        <div class="sidebar-group-body">
+          <div class="form-group">
+            <label>Summary / Objective</label>
+            <textarea id="summary" data-field rows="4"
+              placeholder="Motivated Computer Science student passionate about building scalable web applications. Seeking opportunities to apply my skills in React and Node.js in a collaborative environment."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── EDUCATION ── -->
+      <div class="sidebar-group open" id="group-education">
+        <div class="sidebar-group-header">
+          <div class="sidebar-group-header-left">
+            <div class="sidebar-group-icon">🎓</div>
+            <span class="sidebar-group-title">Education</span>
+          </div>
+          <span class="sidebar-group-chevron">▼</span>
+        </div>
+        <div class="sidebar-group-body">
+          <div class="dynamic-list" id="education-list"></div>
+          <button class="btn-add-item" onclick="addEducation()">+ Add Education</button>
+        </div>
+      </div>
+
+      <!-- ── SKILLS ── -->
+      <div class="sidebar-group open" id="group-skills">
+        <div class="sidebar-group-header">
+          <div class="sidebar-group-header-left">
+            <div class="sidebar-group-icon">⚡</div>
+            <span class="sidebar-group-title">Skills</span>
+          </div>
+          <span class="sidebar-group-chevron">▼</span>
+        </div>
+        <div class="sidebar-group-body">
+          <div class="form-group">
+            <label>Add Skill (press Enter or click Add)</label>
+            <div class="skills-input-wrap">
+              <input type="text" id="skill-input" placeholder="e.g. Python, React, SQL…" />
+              <button class="skills-add-btn">Add</button>
+            </div>
+            <div class="skills-tags" id="skills-tags"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── EXPERIENCE (Optional, hidden by default) ── -->
+      <div class="sidebar-group" id="group-experience" style="display:none">
+        <div class="sidebar-group-header">
+          <div class="sidebar-group-header-left">
+            <div class="sidebar-group-icon">💼</div>
+            <span class="sidebar-group-title">Work Experience</span>
+          </div>
+          <span class="sidebar-group-chevron">▼</span>
+        </div>
+        <div class="sidebar-group-body">
+          <div class="dynamic-list" id="experience-list"></div>
+          <button class="btn-add-item" onclick="addExperience()">+ Add Experience</button>
+        </div>
+      </div>
+
+      <!-- ── PROJECTS (Optional, shown by default) ── -->
+      <div class="sidebar-group open" id="group-projects">
+        <div class="sidebar-group-header">
+          <div class="sidebar-group-header-left">
+            <div class="sidebar-group-icon">🚀</div>
+            <span class="sidebar-group-title">Projects</span>
+          </div>
+          <span class="sidebar-group-chevron">▼</span>
+        </div>
+        <div class="sidebar-group-body">
+          <div class="dynamic-list" id="projects-list"></div>
+          <button class="btn-add-item" onclick="addProject()">+ Add Project</button>
+        </div>
+      </div>
+
+      <!-- ── CERTIFICATIONS (Optional, shown by default) ── -->
+      <div class="sidebar-group" id="group-certifications">
+        <div class="sidebar-group-header">
+          <div class="sidebar-group-header-left">
+            <div class="sidebar-group-icon">🏆</div>
+            <span class="sidebar-group-title">Certifications</span>
+          </div>
+          <span class="sidebar-group-chevron">▼</span>
+        </div>
+        <div class="sidebar-group-body">
+          <div class="dynamic-list" id="certifications-list"></div>
+          <button class="btn-add-item" onclick="addCertification()">+ Add Certification</button>
+        </div>
+      </div>
+
+      <!-- ── LANGUAGES (Optional) ── -->
+      <div class="sidebar-group" id="group-languages" style="display:none">
+        <div class="sidebar-group-header">
+          <div class="sidebar-group-header-left">
+            <div class="sidebar-group-icon">🌐</div>
+            <span class="sidebar-group-title">Languages</span>
+          </div>
+          <span class="sidebar-group-chevron">▼</span>
+        </div>
+        <div class="sidebar-group-body">
+          <div class="form-group">
+            <label>Add Language (press Enter or click Add)</label>
+            <div class="skills-input-wrap">
+              <input type="text" id="lang-input" placeholder="e.g. English, Tamil, Hindi…" />
+              <button class="skills-add-btn langs-add-btn">Add</button>
+            </div>
+            <div class="skills-tags" id="langs-tags"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ACHIEVEMENTS (Optional) ── -->
+      <div class="sidebar-group" id="group-achievements" style="display:none">
+        <div class="sidebar-group-header">
+          <div class="sidebar-group-header-left">
+            <div class="sidebar-group-icon">⭐</div>
+            <span class="sidebar-group-title">Achievements</span>
+          </div>
+          <span class="sidebar-group-chevron">▼</span>
+        </div>
+        <div class="sidebar-group-body">
+          <div class="dynamic-list" id="achievements-list"></div>
+          <button class="btn-add-item" onclick="addAchievement()">+ Add Achievement</button>
+        </div>
+      </div>
+
+      <!-- ── HOBBIES & INTERESTS (Optional) ── -->
+      <div class="sidebar-group" id="group-hobbies" style="display:none">
+        <div class="sidebar-group-header">
+          <div class="sidebar-group-header-left">
+            <div class="sidebar-group-icon">🎲</div>
+            <span class="sidebar-group-title">Hobbies &amp; Interests</span>
+          </div>
+          <span class="sidebar-group-chevron">▼</span>
+        </div>
+        <div class="sidebar-group-body">
+          <div class="form-group">
+            <label>Hobbies / Interests</label>
+            <textarea id="hobbies" data-field rows="3"
+              placeholder="Reading, Chess, Competitive Programming, Photography…"></textarea>
+          </div>
+        </div>
+      </div>
+
+    </aside><!-- end sidebar -->
+
+    <!-- ═══════════════════════════════════════════
+       PREVIEW PANEL – A4 LIVE PREVIEW
+  ════════════════════════════════════════════ -->
+    <main class="preview-panel" id="preview-panel">
+      <div class="preview-label">📄 Live Preview — A4</div>
+      <div class="a4-page" id="resume-preview">
+        <!-- Rendered by app.js -->
+      </div>
+    </main>
+
+  </div><!-- end app-layout -->
+
+  <!-- ── DOWNLOAD OVERLAY ── -->
+  <div id="download-overlay">
+    <div class="dl-spinner"></div>
+    <div class="dl-text">Generating your PDF…</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
